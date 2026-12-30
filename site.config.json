@@ -11,8 +11,8 @@
       "bridge": "http://127.0.0.1:8281"
     },
     "production": {
-      "site": "https://agent-checkpoint.onrender.com",
-      "bridge": "https://agent-checkpoint-bridge.onrender.com"
+      "site": "https://agent-checkpoint-kcsg.onrender.com",
+      "bridge": "https://agent-checkpoint-bridge-kcsg.onrender.com"
     }
   }
 }

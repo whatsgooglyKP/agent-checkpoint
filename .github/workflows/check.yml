@@ -20,6 +20,8 @@ jobs:
         run: npm ci
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
+      - name: Committed files use production URLs
+        run: node tools/check-production-urls.mjs
       - name: Generate the site
         run: node tools/generate.mjs
       - name: Unit tests
