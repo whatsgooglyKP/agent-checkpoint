@@ -33,7 +33,16 @@ jobs:
           node tools/serve.mjs > /tmp/checkpoint-serve.log 2>&1 &
           sleep 2
           git clone --depth 1 https://github.com/cognizant-ai-labs/agentic-web.git /tmp/agentic-web
-          CHROME=$(find "$HOME/.cache/ms-playwright" -type f -name chrome | head -1)
+          # Playwright's Chrome for Testing aborts under Ubuntu 24.04 AppArmor.
+          # The runner's Google Chrome package includes the profile the checker needs.
+          if command -v google-chrome >/dev/null; then
+            CHROME=$(command -v google-chrome)
+          elif command -v google-chrome-stable >/dev/null; then
+            CHROME=$(command -v google-chrome-stable)
+          else
+            echo "Google Chrome was not found on the runner."
+            exit 1
+          fi
           CHROME="$CHROME" node /tmp/agentic-web/conformance/check_site.mjs http://127.0.0.1:8280/ --local-site --scripted-only
       - name: Restore production URLs
         if: always()
