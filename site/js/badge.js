@@ -26,7 +26,8 @@ export function badgeSvg(report) {
 }
 
 export function embedSnippet(report, checkpointUrl) {
-  const base = (checkpointUrl || "").replace(/\/$/, "");
+  const configured = typeof window !== "undefined" ? window.CHECKPOINT_SITE : "";
+  const base = (checkpointUrl || configured || "").replace(/\/$/, "");
   const target = encodeURIComponent(report.target || "");
   const href = base ? `${base}/?url=${target}` : `/?url=${target}`;
   return `<a href="${href}"><img alt="Agent Checkpoint grade ${report.score?.grade || ""} for ${report.target || ""}" src="${base}/badge.svg"></a>`;

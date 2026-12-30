@@ -18,6 +18,7 @@
     "e2e": "node tools/e2e.mjs",
     "e2e:live": "node tools/e2e.mjs --live",
     "audit-spec": "node tools/audit-spec.mjs --site site",
+    "check:production-urls": "node tools/check-production-urls.mjs",
     "capture-fixtures": "node tools/capture-fixtures.mjs"
   },
   "devDependencies": {

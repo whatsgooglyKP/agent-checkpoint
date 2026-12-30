@@ -95,7 +95,11 @@ export async function fetchKev() {
   } catch { /* CISA does not send CORS, so the browser path usually fails. */ }
   const bridge = bridgeBase();
   if (!bridge) return { ok: false, error: "CISA's Known Exploited Vulnerabilities feed does not allow browser CORS, and the bridge is not configured." };
-  const response = await fetch(`${bridge}/kev`, { credentials: "omit", signal: AbortSignal.timeout(25000) });
-  if (!response.ok) return { ok: false, error: `The bridge could not read the CISA feed (${response.status}).` };
-  return { ok: true, via: "bridge", data: await response.json() };
+  try {
+    const response = await fetch(`${bridge}/kev`, { credentials: "omit", signal: AbortSignal.timeout(25000) });
+    if (!response.ok) return { ok: false, error: `The bridge could not read the CISA feed (${response.status}).` };
+    return { ok: true, via: "bridge", data: await response.json() };
+  } catch (error) {
+    return { ok: false, error: error.message || "The bridge could not read the CISA feed." };
+  }
 }

@@ -110,13 +110,13 @@ macOS and Linux use the same commands.
 ## How another agentic site can call audit_site
 
 1. Publish your own manifest and network as usual.
-2. Load Agent Checkpoint's action bridge at `https://agent-checkpoint.onrender.com/bridge/action-bridge.html` after the visitor agrees.
+2. Load Agent Checkpoint's action bridge at `https://agent-checkpoint-kcsg.onrender.com/bridge/action-bridge.html` after the visitor agrees.
 3. Call the read action `audit_site` with `{ "url": "https://the-site-to-audit.example" }`.
 4. The shared action never runs safe attack tests. It returns the report card: grade, summary, scores and findings.
 
-A caller can also load the network `https://agent-checkpoint.onrender.com/agent_checkpoint`. The front agent is `checkpoint_agent`. sly_data allow lists are empty, so private fields are denied by default.
+A caller can also load the network `https://agent-checkpoint-kcsg.onrender.com/agent_checkpoint`. The front agent is `checkpoint_agent`. sly_data allow lists are empty, so private fields are denied by default.
 
-The production URLs above assume Render assigns those service names. If Render gives a different hostname, update `site.config.json` and run `node tools/generate.mjs --env production` before the next deploy.
+The live site is `https://agent-checkpoint-kcsg.onrender.com`. The CORS bridge is `https://agent-checkpoint-bridge-kcsg.onrender.com`. If Render assigns a different hostname, update `site.config.json` and run `node tools/generate.mjs --env production` before the next deploy.
 
 ## Spec files
 
