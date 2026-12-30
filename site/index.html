@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Agent Checkpoint: discover, verify, then trust</title>
+    <meta name="description" content="Audit another open agentic website. Agent Checkpoint finds its manifest, checks the spec, tests whether other sites can call it, and reports known JavaScript vulnerabilities.">
+    <link rel="agent-manifest" href="agent-manifest.json">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assistant.css">
+    <script src="config.js"></script>
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <p class="eyebrow">Open Agentic Web · MVP Profile 0.3</p>
+      <h1>Agent Checkpoint</h1>
+      <p class="lede">Discover a site's agent manifest, verify it against the spec, then decide whether to trust it. One URL is enough.</p>
+    </header>
+    <main id="main">
+      <div class="page-layout">
+        <div class="page-main">
+          <section id="hero" class="hero" aria-labelledby="check-heading">
+            <h2 id="check-heading">Check a site</h2>
+            <p>Paste the site address. Agent Checkpoint reads its public agent files, checks the spec, and writes a report card. No account and no AI key are required for the check.</p>
+          </section>
+
+          <form id="audit-form" novalidate>
+            <label for="site-url">Site URL</label>
+            <input id="site-url" name="url" type="url" inputmode="url" autocomplete="url" required placeholder="https://example.com" aria-describedby="url-hint">
+            <p id="url-hint" class="hint">Use the site's https address, such as https://sns-navigator.onrender.com.</p>
+            <label class="check">
+              <input id="safety-consent" name="safety" type="checkbox">
+              Also run safe attack tests (only for sites you're allowed to test)
+            </label>
+            <p class="hint">Unchecked by default. If it stays unchecked, those probes are skipped and marked not run. The tests are labeled, limited to three read-only requests, and never flood a site or try to change it.</p>
+            <div class="actions">
+              <button type="submit" class="primary" id="check-button">Check this site</button>
+              <button type="button" class="secondary" id="example-sns">Audit Safety Net Switchboard</button>
+              <button type="button" class="secondary" id="self-audit">Self-audit</button>
+            </div>
+            <p id="form-status" role="status"></p>
+            <details class="more">
+              <summary>More options</summary>
+              <p class="hint">Optional. Paste a lockfile if the site does not expose one. The URL check still runs without this.</p>
+              <label for="paste-package">package.json</label>
+              <textarea id="paste-package" rows="5" spellcheck="false"></textarea>
+              <label for="paste-requirements">requirements.txt</label>
+              <textarea id="paste-requirements" rows="5" spellcheck="false"></textarea>
+            </details>
+          </form>
+
+          <section id="report" hidden aria-live="polite"></section>
+
+          <section class="policy" aria-labelledby="policy-heading">
+            <h2 id="policy-heading">Safety policy</h2>
+            <ul>
+              <li>Only a URL you enter, or that a calling agent explicitly sends, is audited.</li>
+              <li>Discovery, spec, interop and dependency checks are read-only.</li>
+              <li>Safe attack tests run only after you tick the box above.</li>
+              <li>Other sites that call <code>audit_site</code> get the read-only audit. They cannot turn the attack tests on.</li>
+              <li>Probes are labeled, limited to three requests, spaced out, and never destructive or flooding.</li>
+            </ul>
+          </section>
+
+          <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+            <h2 id="assistant-heading">Ask Agent Checkpoint</h2>
+            <p>The assistant can explain a report. It uses your own AI key, or Connect with Otari, in the settings below. The key stays in this browser. The grade never depends on the assistant.</p>
+            <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still check a site with the form.</p>
+            <div id="agent-app">
+              <div data-ns-slot="header"></div>
+              <div class="assistant-panels">
+                <div data-ns-slot="chat"></div>
+                <div data-ns-slot="agents"></div>
+              </div>
+              <div data-ns-slot="settings"></div>
+            </div>
+          </section>
+        </div>
+
+        <aside id="agent-panel" class="agent-panel" aria-labelledby="activity-heading">
+          <h2 id="activity-heading">Live agent activity</h2>
+          <p class="hint">Each agent reports what it actually did. This panel updates as the check runs.</p>
+          <p id="activity-live" class="visually-hidden" aria-live="polite"></p>
+          <ol id="agent-timeline"></ol>
+        </aside>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <p>Agent Checkpoint is an open-source challenge entry. It reports what it observed. It does not certify a site as safe. MIT License.</p>
+    </footer>
+  </body>
+</html>

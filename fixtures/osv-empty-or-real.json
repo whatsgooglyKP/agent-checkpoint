@@ -1,0 +1,10 @@
+{
+  "label": "FIXTURE captured from a real public response. Not a live result.",
+  "capturedAt": "2026-12-30T02:50:21.925Z",
+  "source": "https://api.osv.dev/v1/querybatch",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "body": "{}"
+}

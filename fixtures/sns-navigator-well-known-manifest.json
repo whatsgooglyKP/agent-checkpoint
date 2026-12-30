@@ -1,0 +1,10 @@
+{
+  "label": "FIXTURE captured from a real public response. Not a live result.",
+  "capturedAt": "2026-12-30T02:50:20.684Z",
+  "source": "https://sns-navigator.onrender.com/.well-known/agent-manifest.json",
+  "status": 404,
+  "headers": {
+    "content-type": "text/plain; charset=utf-8"
+  },
+  "body": "Not Found\n"
+}

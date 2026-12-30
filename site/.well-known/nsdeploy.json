@@ -1,0 +1,19 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "agent_checkpoint",
+      "front_man": "checkpoint_agent",
+      "aliases": [
+        "agent_checkpoint",
+        "checkpoint_agent",
+        "audit_site"
+      ],
+      "url": "agent_checkpoint"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
