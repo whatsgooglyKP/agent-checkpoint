@@ -1,0 +1,40 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    # ubuntu-latest is newer than Playwright 1.57 supports.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install browser-test dependency
+        run: npm ci
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Generate the site
+        run: node tools/generate.mjs
+      - name: Unit tests
+        run: npm test
+      - name: Spec self-audit and partner check
+        run: node tools/check.mjs
+      - name: Browser end-to-end with labeled fixtures
+        run: node tools/e2e.mjs
+      - name: Official Stage 1 conformance check
+        run: |
+          node tools/serve.mjs > /tmp/checkpoint-serve.log 2>&1 &
+          sleep 2
+          git clone --depth 1 https://github.com/cognizant-ai-labs/agentic-web.git /tmp/agentic-web
+          CHROME=$(find "$HOME/.cache/ms-playwright" -type f -name chrome | head -1)
+          CHROME="$CHROME" node /tmp/agentic-web/conformance/check_site.mjs http://127.0.0.1:8280/ --local-site --scripted-only
+      - name: Restore production URLs
+        if: always()
+        run: node tools/generate.mjs --env production

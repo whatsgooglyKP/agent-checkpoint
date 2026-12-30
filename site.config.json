@@ -1,0 +1,18 @@
+{
+  "network": "agent_checkpoint",
+  "folder": "site",
+  "examples": {
+    "safetyNetNavigator": "https://sns-navigator.onrender.com",
+    "safetyNetSnap": "https://sns-snap-fl.onrender.com"
+  },
+  "environments": {
+    "local": {
+      "site": "http://127.0.0.1:8280",
+      "bridge": "http://127.0.0.1:8281"
+    },
+    "production": {
+      "site": "https://agent-checkpoint.onrender.com",
+      "bridge": "https://agent-checkpoint-bridge.onrender.com"
+    }
+  }
+}

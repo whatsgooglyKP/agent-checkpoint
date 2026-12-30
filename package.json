@@ -1,0 +1,26 @@
+{
+  "name": "agent-checkpoint",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open agentic website that audits other agentic sites for spec conformance, callability, safety, and vulnerable dependencies.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "generate": "node tools/generate.mjs",
+    "build:production": "node tools/generate.mjs --env production",
+    "serve": "node tools/serve.mjs",
+    "bridge": "node bridge-service/server.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "check": "node tools/check.mjs",
+    "e2e": "node tools/e2e.mjs",
+    "e2e:live": "node tools/e2e.mjs --live",
+    "audit-spec": "node tools/audit-spec.mjs --site site",
+    "capture-fixtures": "node tools/capture-fixtures.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.57.0"
+  }
+}

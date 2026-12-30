@@ -1,0 +1,81 @@
+{
+  "brand": "Agent Checkpoint",
+  "networks": [
+    {
+      "name": "agent_checkpoint",
+      "front_man": "checkpoint_agent",
+      "hocon": "./agent_checkpoint.network.json",
+      "description": "Audits another open agentic website: finds its manifest, checks the spec, tests whether other sites can call it, and reports known JavaScript vulnerabilities. Safe attack tests run only when the visitor asks.",
+      "tags": [
+        "agentified-website",
+        "audit",
+        "conformance",
+        "trust"
+      ],
+      "sample_queries": [
+        "Audit https://sns-navigator.onrender.com and explain the grade.",
+        "What did the spec agent find on the last report?",
+        "Can another site call Agent Checkpoint?",
+        "Run the safe attack tests on a site I do not control."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Agent Checkpoint reads a target site's public files and, after the visitor asks, may call a read-only action. It does not load partner networks. Private sly_data fields are denied by default."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "agent_checkpoint",
+    "front_man": "checkpoint_agent",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#3b1d6e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "agent_checkpoint",
+        "front_man": "checkpoint_agent",
+        "aliases": [
+          "agent_checkpoint",
+          "checkpoint_agent",
+          "audit_site"
+        ],
+        "url": "agent_checkpoint"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "audit_site",
+      "get_last_report",
+      "get_checkpoint_policy"
+    ]
+  }
+}

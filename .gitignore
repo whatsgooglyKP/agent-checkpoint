@@ -1,0 +1,5 @@
+node_modules/
+site/runtime/
+logs/
+screenshots/
+.playwright/

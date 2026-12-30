@@ -1,0 +1,11 @@
+{
+  "label": "FIXTURE captured from a real public response. Not a live result.",
+  "capturedAt": "2026-12-30T02:50:21.103Z",
+  "source": "https://sns-navigator.onrender.com/links.json",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "access-control-allow-origin": "*"
+  },
+  "body": "{\n  \"version\": 1,\n  \"networks\": {\n    \"safety_net_navigator\": {}\n  }\n}\n"
+}
